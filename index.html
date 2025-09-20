@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NoCapPapers - Your Exam Paper Vault</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif']
+                    },
+                    colors: {
+                        'cosmic': '#0a0a0a',
+                        'liquid': {
+                            'primary': '#9f54ff',
+                            'secondary': '#4facfe',
+                            'accent': '#f093fb',
+                            'warm': '#ff6b6b',
+                            'cool': '#4ecdc4'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --liquid-opacity: 0.08;
+            --liquid-blur: 12px;
+            --liquid-border: 0.15;
+            --adaptive-duration: 0.4s;
+            --ambient-color: #9f54ff;
+            --scroll-progress: 0;
+        }
+
+        /* iOS 26 Liquid Glass Core Material */
+        .liquid-glass {
+            background: color-mix(in srgb, white calc(var(--liquid-opacity) * 100%), transparent);
+            backdrop-filter: blur(var(--liquid-blur)) saturate(120%) brightness(110%);
+            -webkit-backdrop-filter: blur(var(--liquid-blur)) saturate(120%) brightness(110%);
+            border: 1px solid color-mix(in srgb, white calc(var(--liquid-border) * 100%), transparent);
+            box-shadow: 
+                0 8px 40px rgba(0, 0, 0, 0.12),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2),
+                inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+            transition: all var(--adaptive-duration) cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .liquid-glass-strong {
+            --liquid-opacity: 0.12;
+            --liquid-blur: 20px;
+            --liquid-border: 0.25;
+        }
+
+        .liquid-glass-subtle {
+            --liquid-opacity: 0.04;
+            --liquid-blur: 8px;
+            --liquid-border: 0.08;
+        }
+
+        /* Dynamic Adaptive Behavior */
+        .liquid-glass:hover {
+            --liquid-opacity: 0.15;
+            --liquid-blur: 16px;
+            --liquid-border: 0.3;
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        /* Immersive Background System */
+        .cosmic-background {
+            background: 
+                radial-gradient(circle at 15% 85%, rgba(159, 84, 255, 0.4) 0%, transparent 40%),
+                radial-gradient(circle at 85% 15%, rgba(79, 172, 254, 0.4) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(240, 147, 251, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 25% 25%, rgba(255, 107, 107, 0.3) 0%, transparent 35%),
+                radial-gradient(circle at 75% 75%, rgba(78, 205, 196, 0.3) 0%, transparent 35%),
+                linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #0a0a0a 100%);
+            animation: cosmic-shift 20s ease-in-out infinite;
+        }
+
+        @keyframes cosmic-shift {
+            0%, 100% { filter: hue-rotate(0deg) brightness(100%); }
+            25% { filter: hue-rotate(15deg) brightness(110%); }
+            50% { filter: hue-rotate(30deg) brightness(105%); }
+            75% { filter: hue-rotate(15deg) brightness(110%); }
+        }
+
+        /* Floating Liquid Orbs */
+        .liquid-orb {
+            background: radial-gradient(circle, 
+                color-mix(in srgb, var(--ambient-color) 30%, transparent) 0%,
+                transparent 70%);
+            backdrop-filter: blur(40px);
+            animation: liquid-float 8s ease-in-out infinite;
+        }
+
+        @keyframes liquid-float {
+            0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
+            33% { transform: translateY(-30px) rotate(120deg) scale(1.1); }
+            66% { transform: translateY(15px) rotate(240deg) scale(0.9); }
+        }
+
+        /* Morphing Text Effects */
+        .liquid-text {
+            background: linear-gradient(135deg, 
+                #ffffff 0%, 
+                color-mix(in srgb, var(--ambient-color) 80%, white 20%) 50%,
+                #ffffff 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 0 20px rgba(159, 84, 255, 0.3));
+            animation: text-shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes text-shimmer {
+            0%, 100% { filter: drop-shadow(0 0 20px rgba(159, 84, 255, 0.3)) brightness(100%); }
+            50% { filter: drop-shadow(0 0 30px rgba(159, 84, 255, 0.5)) brightness(110%); }
+        }
+
+        /* Adaptive Button System */
+        .liquid-button {
+            background: linear-gradient(135deg,
+                color-mix(in srgb, var(--ambient-color) 85%, white 15%) 0%,
+                color-mix(in srgb, var(--ambient-color) 95%, black 5%) 100%);
+            box-shadow: 
+                0 8px 25px color-mix(in srgb, var(--ambient-color) 40%, transparent),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .liquid-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 
+                0 15px 35px color-mix(in srgb, var(--ambient-color) 50%, transparent),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4);
+        }
+
+        /* Responsive Liquid Layers */
+        .liquid-layer-1 { z-index: 10; }
+        .liquid-layer-2 { z-index: 20; }
+        .liquid-layer-3 { z-index: 30; }
+        .liquid-layer-4 { z-index: 40; }
+
+        /* Scroll-Adaptive Behavior */
+        .scroll-adaptive {
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        /* Mobile Liquid Optimizations */
+        @media (max-width: 768px) {
+            .liquid-glass {
+                --liquid-blur: 8px;
+                --liquid-opacity: 0.1;
+            }
+        }
+
+        /* Accessibility Liquid Mode */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* High Contrast Liquid Mode */
+        @media (prefers-contrast: high) {
+            .liquid-glass {
+                --liquid-opacity: 0.2;
+                --liquid-border: 0.4;
+                border-width: 2px;
+            }
+        }
+    </style>
+</head>
+<body class="font-inter cosmic-background text-white overflow-x-hidden min-h-screen relative">
+    <!-- Floating Liquid Orbs Background Layer -->
+    <div class="fixed inset-0 liquid-layer-1 pointer-events-none overflow-hidden">
+        <div class="liquid-orb absolute top-20 left-20 w-96 h-96 rounded-full" style="--ambient-color: #9f54ff; animation-delay: 0s;"></div>
+        <div class="liquid-orb absolute bottom-20 right-20 w-80 h-80 rounded-full" style="--ambient-color: #4facfe; animation-delay: -3s;"></div>
+        <div class="liquid-orb absolute top-1/2 left-1/2 w-64 h-64 rounded-full" style="--ambient-color: #f093fb; animation-delay: -6s;"></div>
+        <div class="liquid-orb absolute top-40 right-40 w-48 h-48 rounded-full" style="--ambient-color: #ff6b6b; animation-delay: -9s;"></div>
+        <div class="liquid-orb absolute bottom-40 left-40 w-56 h-56 rounded-full" style="--ambient-color: #4ecdc4; animation-delay: -12s;"></div>
+    </div>
+
+    <!-- Hero Section - Layer 2 -->
+    <section class="min-h-screen relative liquid-layer-2 flex items-center justify-center px-6">
+        <div class="max-w-7xl mx-auto w-full">
+            <div class="grid lg:grid-cols-5 gap-8 items-center">
+                
+                <!-- Hero Content - 3 columns -->
+                <div class="lg:col-span-3 text-center lg:text-left space-y-4 md:space-y-6">
+                    <!-- Main Headline -->
+                    <div class="liquid-glass-strong rounded-[2rem] p-4 md:p-6 lg:p-8">
+                        <h1 class="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-black leading-tight mb-3 md:mb-4">
+                            <span class="liquid-text block mb-2"> Stop Searching</span>
+                            <span class="liquid-text block mb-2">Start Studying</span>
+                            <span class="liquid-text block" style="--ambient-color: #f093fb;">No Cap.</span>
+                        </h1>
+                        
+                        <p class="text-lg md:text-xl lg:text-2xl text-white/85 font-medium leading-relaxed mb-6">
+                         Instantly access thousands of past exam papers from your university, 100% free.
+                        </p>
+                        
+                        <!-- Quick Stats -->
+                        <div class="grid grid-cols-3 gap-4 mb-6">
+                            <div class="liquid-glass rounded-2xl p-4 text-center">
+                                <div class="text-2xl font-black text-white mb-1">50K+</div>
+                                <div class="text-sm text-white/70">Students</div>
+                            </div>
+                            <div class="liquid-glass rounded-2xl p-4 text-center">
+                                <div class="text-2xl font-black text-white mb-1">10K+</div>
+                                <div class="text-sm text-white/70">Papers</div>
+                            </div>
+                            <div class="liquid-glass rounded-2xl p-4 text-center">
+                                <div class="text-2xl font-black text-white mb-1">500+</div>
+                                <div class="text-sm text-white/70">Unis</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Dynamic CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <button class="liquid-button px-8 py-4 rounded-2xl text-white font-bold text-base flex items-center justify-center gap-3 liquid-layer-3" style="--ambient-color: #000000;">
+                            <div class="w-7 h-7 liquid-glass-subtle rounded-xl flex items-center justify-center">
+                                <i data-lucide="smartphone" class="w-4 h-4"></i>
+                            </div>
+                            <span>App Store</span>
+                        </button>
+                        
+                        <button class="liquid-button px-8 py-4 rounded-2xl text-white font-bold text-base flex items-center justify-center gap-3 liquid-layer-3" style="--ambient-color: #9f54ff;">
+                            <div class="w-7 h-7 liquid-glass-subtle rounded-xl flex items-center justify-center">
+                                <i data-lucide="play" class="w-4 h-4"></i>
+                            </div>
+                            <span>Google Play</span>
+                        </button>
+                    </div>
+                    
+                    <!-- Feature Highlights -->
+                    <div class="liquid-glass rounded-2xl p-6 space-y-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-6 h-6 bg-gradient-to-r from-green-400 to-emerald-500 rounded-lg flex items-center justify-center">
+                                <i data-lucide="check" class="w-4 h-4 text-white"></i>
+                            </div>
+                            <span class="text-white/90 font-medium">100% Free Forever</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-6 h-6 bg-gradient-to-r from-blue-400 to-cyan-500 rounded-lg flex items-center justify-center">
+                                <i data-lucide="zap" class="w-4 h-4 text-white"></i>
+                            </div>
+                            <span class="text-white/90 font-medium">Instant Access</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-6 h-6 bg-gradient-to-r from-purple-400 to-pink-500 rounded-lg flex items-center justify-center">
+                                <i data-lucide="shield" class="w-4 h-4 text-white"></i>
+                            </div>
+                            <span class="text-white/90 font-medium">Secure & Private</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Enhanced Phone Mockup - 2 columns -->
+                <div class="lg:col-span-2 flex justify-center">
+                    <div class="relative">
+                        <!-- Larger Phone Container -->
+                        <div class="w-96 h-[800px] liquid-glass-strong rounded-[4rem] p-5 liquid-layer-3">
+                            <!-- Screen -->
+                            <div class="w-full h-full liquid-glass rounded-[3.5rem] p-8 flex flex-col overflow-hidden relative">
+                                
+                                <!-- Dynamic Notch -->
+                                <div class="absolute top-6 left-1/2 transform -translate-x-1/2 w-40 h-7 bg-black/60 rounded-3xl backdrop-blur-xl"></div>
+                                
+                                <!-- App Header -->
+                                <div class="flex items-center justify-between mb-8 mt-10">
+                                    <h3 class="text-3xl font-black liquid-text">NoCapPapers</h3>
+                                    <div class="w-14 h-14 liquid-glass rounded-3xl flex items-center justify-center">
+                                        <div class="w-10 h-10 bg-gradient-to-br from-liquid-primary to-liquid-accent rounded-2xl flex items-center justify-center">
+                                            <i data-lucide="user" class="w-6 h-6 text-white"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Enhanced Search Interface -->
+                                <div class="liquid-glass-strong rounded-3xl p-6 mb-8 flex items-center gap-4">
+                                    <div class="w-12 h-12 liquid-glass rounded-2xl flex items-center justify-center">
+                                        <i data-lucide="search" class="w-6 h-6 text-white/80"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <span class="text-white/70 font-medium text-lg">Find your exam papers...</span>
+                                        <div class="flex gap-2 mt-2">
+                                            <span class="px-3 py-1 bg-white/10 rounded-full text-xs text-white/60">CS101</span>
+                                            <span class="px-3 py-1 bg-white/10 rounded-full text-xs text-white/60">MATH201</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Enhanced Paper Cards -->
+                                <div class="space-y-5 flex-1">
+                                    <div class="liquid-glass-strong rounded-3xl p-6 hover:scale-105 transition-transform duration-300">
+                                        <div class="flex items-center gap-5 mb-4">
+                                            <div class="w-14 h-14 bg-gradient-to-br from-liquid-primary to-liquid-secondary rounded-3xl flex items-center justify-center">
+                                                <i data-lucide="file-text" class="w-7 h-7 text-white"></i>
+                                            </div>
+                                            <div class="flex-1">
+                                                <h4 class="font-bold text-white text-xl mb-1">CS101 Midterm</h4>
+                                                <p class="text-white/60 text-sm mb-2">Computer Science • Fall 2024</p>
+                                                <div class="flex items-center gap-2">
+                                                    <span class="px-2 py-1 bg-green-400/20 text-green-300 rounded-lg text-xs font-medium">Available</span>
+                                                    <span class="text-white/50 text-xs">• 45 pages</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="liquid-glass-strong rounded-3xl p-6 hover:scale-105 transition-transform duration-300">
+                                        <div class="flex items-center gap-5 mb-4">
+                                            <div class="w-14 h-14 bg-gradient-to-br from-liquid-secondary to-liquid-cool rounded-3xl flex items-center justify-center">
+                                                <i data-lucide="calculator" class="w-7 h-7 text-white"></i>
+                                            </div>
+                                            <div class="flex-1">
+                                                <h4 class="font-bold text-white text-xl mb-1">MATH201 Final</h4>
+                                                <p class="text-white/60 text-sm mb-2">Mathematics • Spring 2024</p>
+                                                <div class="flex items-center gap-2">
+                                                    <span class="px-2 py-1 bg-blue-400/20 text-blue-300 rounded-lg text-xs font-medium">Popular</span>
+                                                    <span class="text-white/50 text-xs">• 62 pages</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="liquid-glass-strong rounded-3xl p-6 hover:scale-105 transition-transform duration-300">
+                                        <div class="flex items-center gap-5 mb-4">
+                                            <div class="w-14 h-14 bg-gradient-to-br from-liquid-accent to-liquid-warm rounded-3xl flex items-center justify-center">
+                                                <i data-lucide="book-open" class="w-7 h-7 text-white"></i>
+                                            </div>
+                                            <div class="flex-1">
+                                                <h4 class="font-bold text-white text-xl mb-1">ENG150 Essay</h4>
+                                                <p class="text-white/60 text-sm mb-2">English Literature • Fall 2024</p>
+                                                <div class="flex items-center gap-2">
+                                                    <span class="px-2 py-1 bg-purple-400/20 text-purple-300 rounded-lg text-xs font-medium">New</span>
+                                                    <span class="text-white/50 text-xs">• 28 pages</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Additional Paper Card -->
+                                    <div class="liquid-glass-strong rounded-3xl p-6 hover:scale-105 transition-transform duration-300">
+                                        <div class="flex items-center gap-5 mb-4">
+                                            <div class="w-14 h-14 bg-gradient-to-br from-orange-400 to-red-500 rounded-3xl flex items-center justify-center">
+                                                <i data-lucide="flask-conical" class="w-7 h-7 text-white"></i>
+                                            </div>
+                                            <div class="flex-1">
+                                                <h4 class="font-bold text-white text-xl mb-1">CHEM301 Lab</h4>
+                                                <p class="text-white/60 text-sm mb-2">Chemistry • Spring 2024</p>
+                                                <div class="flex items-center gap-2">
+                                                    <span class="px-2 py-1 bg-orange-400/20 text-orange-300 rounded-lg text-xs font-medium">Trending</span>
+                                                    <span class="text-white/50 text-xs">• 38 pages</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Enhanced Floating Elements -->
+                        <div class="absolute -top-10 -right-10 w-24 h-24 liquid-glass rounded-3xl flex items-center justify-center liquid-layer-4" style="animation: liquid-float 6s ease-in-out infinite;">
+                            <div class="w-16 h-16 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-3xl flex items-center justify-center">
+                                <i data-lucide="zap" class="w-8 h-8 text-white"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="absolute -bottom-10 -left-10 w-24 h-24 liquid-glass rounded-3xl flex items-center justify-center liquid-layer-4" style="animation: liquid-float 8s ease-in-out infinite; animation-delay: -2s;">
+                            <div class="w-16 h-16 bg-gradient-to-br from-green-400 to-emerald-500 rounded-3xl flex items-center justify-center">
+                                <i data-lucide="check-circle" class="w-8 h-8 text-white"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="absolute top-1/3 -left-16 w-20 h-20 liquid-glass rounded-full flex items-center justify-center liquid-layer-4" style="animation: liquid-float 7s ease-in-out infinite; animation-delay: -4s;">
+                            <div class="w-12 h-12 bg-gradient-to-br from-pink-400 to-rose-500 rounded-2xl flex items-center justify-center">
+                                <i data-lucide="heart" class="w-6 h-6 text-white"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="absolute top-2/3 -right-14 w-18 h-18 liquid-glass rounded-2xl flex items-center justify-center liquid-layer-4" style="animation: liquid-float 9s ease-in-out infinite; animation-delay: -6s;">
+                            <div class="w-10 h-10 bg-gradient-to-br from-cyan-400 to-blue-500 rounded-xl flex items-center justify-center">
+                                <i data-lucide="star" class="w-5 h-5 text-white"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section - Layer 2 -->
+    <section class="py-12 md:py-16 relative liquid-layer-2 px-6">
+        <div class="max-w-7xl mx-auto">
+            
+            <!-- Compact Section Header -->
+            <div class="text-center mb-12">
+                <div class="liquid-glass-strong rounded-[2rem] p-6 md:p-8 max-w-4xl mx-auto">
+                    <h2 class="text-3xl md:text-4xl lg:text-5xl font-black mb-4 liquid-text leading-tight">
+                        Why You'll Love It
+                    </h2>
+                    <p class="text-lg md:text-xl text-white/85 font-medium leading-relaxed">
+                        Built by students, for students. Here's what makes NoCapPapers revolutionary.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Horizontal Features Grid -->
+            <div class="grid md:grid-cols-4 gap-6 max-w-7xl mx-auto">
+                
+                <!-- Feature 1: Instant Access -->
+                <div class="liquid-glass-strong rounded-[2rem] p-6 liquid-layer-3 scroll-adaptive group text-center">
+                    <div class="w-16 h-16 liquid-glass rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-500 mx-auto mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-xl flex items-center justify-center">
+                            <i data-lucide="zap" class="w-7 h-7 text-white"></i>
+                        </div>
+                    </div>
+                    
+                    <h3 class="text-xl font-black liquid-text mb-3" style="--ambient-color: #ff6b6b;">
+                        Find Papers Instantly
+                    </h3>
+                    <p class="text-sm text-white/80 leading-relaxed font-medium mb-4">
+                        Jump straight into a massive library of past papers. No more dead links.
+                    </p>
+                    
+                    <!-- Quick Stat -->
+                    <div class="liquid-glass rounded-xl p-3">
+                        <div class="text-lg font-bold text-white">10K+</div>
+                        <div class="text-xs text-white/60">Papers</div>
+                    </div>
+                </div>
+                
+                <!-- Feature 2: Personalized -->
+                <div class="liquid-glass-strong rounded-[2rem] p-6 liquid-layer-3 scroll-adaptive group text-center">
+                    <div class="w-16 h-16 liquid-glass rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-500 mx-auto mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-green-400 to-emerald-500 rounded-xl flex items-center justify-center">
+                            <i data-lucide="bookmark-plus" class="w-7 h-7 text-white"></i>
+                        </div>
+                    </div>
+                    
+                    <h3 class="text-xl font-black liquid-text mb-3" style="--ambient-color: #4ecdc4;">
+                        All Your Courses
+                    </h3>
+                    <p class="text-sm text-white/80 leading-relaxed font-medium mb-4">
+                        Personalized feed of relevant exam papers, tailored just for you.
+                    </p>
+                    
+                    <!-- Quick Stat -->
+                    <div class="liquid-glass rounded-xl p-3">
+                        <div class="text-lg font-bold text-white">500+</div>
+                        <div class="text-xs text-white/60">Universities</div>
+                    </div>
+                </div>
+                
+                <!-- Feature 3: Clean Interface -->
+                <div class="liquid-glass-strong rounded-[2rem] p-6 liquid-layer-3 scroll-adaptive group text-center">
+                    <div class="w-16 h-16 liquid-glass rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-500 mx-auto mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-blue-400 to-indigo-500 rounded-xl flex items-center justify-center">
+                            <i data-lucide="sparkles" class="w-7 h-7 text-white"></i>
+                        </div>
+                    </div>
+                    
+                    <h3 class="text-xl font-black liquid-text mb-3" style="--ambient-color: #4facfe;">
+                        Built for Studying
+                    </h3>
+                    <p class="text-sm text-white/80 leading-relaxed font-medium mb-4">
+                        Clean, fast PDF viewer designed without the clutter. Focus matters.
+                    </p>
+                    
+                    <!-- Quick Stat -->
+                    <div class="liquid-glass rounded-xl p-3">
+                        <div class="text-lg font-bold text-white">⚡</div>
+                        <div class="text-xs text-white/60">Lightning Fast</div>
+                    </div>
+                </div>
+                
+                <!-- Feature 4: Completely Free -->
+                <div class="liquid-glass-strong rounded-[2rem] p-6 liquid-layer-3 scroll-adaptive group text-center">
+                    <div class="w-16 h-16 liquid-glass rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-500 mx-auto mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-pink-400 to-rose-500 rounded-xl flex items-center justify-center">
+                            <i data-lucide="heart-handshake" class="w-7 h-7 text-white"></i>
+                        </div>
+                    </div>
+                    
+                    <h3 class="text-xl font-black liquid-text mb-3" style="--ambient-color: #f093fb;">
+                        100% Free. For Real.
+                    </h3>
+                    <p class="text-sm text-white/80 leading-relaxed font-medium mb-4">
+                        Unlimited access, no subscriptions, no hidden fees. We promise.
+                    </p>
+                    
+                    <!-- Quick Stat -->
+                    <div class="liquid-glass rounded-xl p-3">
+                        <div class="text-lg font-bold text-white">∞</div>
+                        <div class="text-xs text-white/60">Forever Free</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section - Layer 2 -->
+    <section class="py-12 md:py-16 relative liquid-layer-2 px-6">
+        <div class="max-w-7xl mx-auto">
+            
+            <!-- Section Header -->
+            <div class="text-center mb-12">
+                <div class="liquid-glass-strong rounded-[2rem] p-6 md:p-8 max-w-4xl mx-auto">
+                    <h2 class="text-3xl md:text-4xl lg:text-5xl font-black mb-4 liquid-text leading-tight">
+                        How It Works
+                    </h2>
+                    <p class="text-lg md:text-xl text-white/85 font-medium leading-relaxed">
+                        Get started in less than a minute. It's that simple.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Liquid Steps Flow -->
+            <div class="grid md:grid-cols-3 gap-6 md:gap-8 max-w-6xl mx-auto">
+                
+                <!-- Step 1: Sign Up -->
+                <div class="relative liquid-layer-3 group">
+                    <div class="liquid-glass-strong rounded-[2rem] p-6 md:p-8 h-full flex flex-col">
+                        
+                        <!-- Step Icon & Number -->
+                        <div class="relative mb-6">
+                            <div class="w-24 h-24 liquid-glass rounded-full flex items-center justify-center mx-auto group-hover:scale-110 transition-transform duration-500">
+                                <div class="w-16 h-16 bg-gradient-to-br from-liquid-primary via-purple-500 to-liquid-accent rounded-full flex items-center justify-center">
+                                    <i data-lucide="user-plus" class="w-8 h-8 text-white"></i>
+                                </div>
+                            </div>
+                            
+                            <!-- Floating Step Number -->
+                            <div class="absolute -top-2 -right-2 w-12 h-12 liquid-button rounded-2xl flex items-center justify-center text-white font-black text-lg" style="--ambient-color: #9f54ff;">
+                                01
+                            </div>
+                        </div>
+                        
+                        <!-- Step Content -->
+                        <div class="text-center flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-xl md:text-2xl font-black mb-4 liquid-text" style="--ambient-color: #9f54ff;">
+                                    Sign Up in Seconds
+                                </h3>
+                                <p class="text-base md:text-lg text-white/80 leading-relaxed font-medium mb-6">
+                                    Quick registration with just your email. No lengthy forms, no verification hassles, no time wasted.
+                                </p>
+                            </div>
+                            
+                            <!-- Interactive Element -->
+                            <div class="liquid-glass rounded-xl p-4">
+                                <div class="flex items-center justify-center gap-3">
+                                    <div class="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
+                                    <span class="text-white/70 font-semibold text-sm">30 seconds average</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Connection Line -->
+                    <div class="hidden md:block absolute top-12 -right-4 w-8 h-0.5 liquid-glass rounded-full"></div>
+                </div>
+                
+                <!-- Step 2: Pick Course -->
+                <div class="relative liquid-layer-3 group">
+                    <div class="liquid-glass-strong rounded-[2rem] p-6 md:p-8 h-full flex flex-col">
+                        
+                        <!-- Step Icon & Number -->
+                        <div class="relative mb-6">
+                            <div class="w-24 h-24 liquid-glass rounded-full flex items-center justify-center mx-auto group-hover:scale-110 transition-transform duration-500">
+                                <div class="w-16 h-16 bg-gradient-to-br from-liquid-secondary via-blue-500 to-liquid-cool rounded-full flex items-center justify-center">
+                                    <i data-lucide="book-open-check" class="w-8 h-8 text-white"></i>
+                                </div>
+                            </div>
+                            
+                            <!-- Floating Step Number -->
+                            <div class="absolute -top-2 -right-2 w-12 h-12 liquid-button rounded-2xl flex items-center justify-center text-white font-black text-lg" style="--ambient-color: #4facfe;">
+                                02
+                            </div>
+                        </div>
+                        
+                        <!-- Step Content -->
+                        <div class="text-center flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-xl md:text-2xl font-black mb-4 liquid-text" style="--ambient-color: #4facfe;">
+                                    Pick Your Course
+                                </h3>
+                                <p class="text-base md:text-lg text-white/80 leading-relaxed font-medium mb-6">
+                                    Select your university and courses to get a personalized library of relevant exam papers, curated for you.
+                                </p>
+                            </div>
+                            
+                            <!-- Interactive Element -->
+                            <div class="liquid-glass rounded-xl p-4">
+                                <div class="flex items-center justify-center gap-3">
+                                    <div class="w-3 h-3 bg-blue-400 rounded-full animate-pulse"></div>
+                                    <span class="text-white/70 font-semibold text-sm">500+ universities</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Connection Line -->
+                    <div class="hidden md:block absolute top-12 -right-4 w-8 h-0.5 liquid-glass rounded-full"></div>
+                </div>
+                
+                <!-- Step 3: Ace Exams -->
+                <div class="relative liquid-layer-3 group">
+                    <div class="liquid-glass-strong rounded-[2rem] p-6 md:p-8 h-full flex flex-col">
+                        
+                        <!-- Step Icon & Number -->
+                        <div class="relative mb-6">
+                            <div class="w-24 h-24 liquid-glass rounded-full flex items-center justify-center mx-auto group-hover:scale-110 transition-transform duration-500">
+                                <div class="w-16 h-16 bg-gradient-to-br from-liquid-accent via-pink-500 to-liquid-warm rounded-full flex items-center justify-center">
+                                    <i data-lucide="trophy" class="w-8 h-8 text-white"></i>
+                                </div>
+                            </div>
+                            
+                            <!-- Floating Step Number -->
+                            <div class="absolute -top-2 -right-2 w-12 h-12 liquid-button rounded-2xl flex items-center justify-center text-white font-black text-lg" style="--ambient-color: #f093fb;">
+                                03
+                            </div>
+                        </div>
+                        
+                        <!-- Step Content -->
+                        <div class="text-center flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-xl md:text-2xl font-black mb-4 liquid-text" style="--ambient-color: #f093fb;">
+                                    Ace Your Exams
+                                </h3>
+                                <p class="text-base md:text-lg text-white/80 leading-relaxed font-medium mb-6">
+                                    Access thousands of past papers instantly and study smarter, not harder. Success is just a tap away.
+                                </p>
+                            </div>
+                            
+                            <!-- Interactive Element -->
+                            <div class="liquid-glass rounded-xl p-4">
+                                <div class="flex items-center justify-center gap-3">
+                                    <div class="w-3 h-3 bg-pink-400 rounded-full animate-pulse"></div>
+                                    <span class="text-white/70 font-semibold text-sm">Higher grades guaranteed</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section - Layer 2 -->
+    <section class="py-12 md:py-16 relative liquid-layer-2 px-6">
+        <div class="max-w-6xl mx-auto">
+            
+            <!-- Main CTA Container -->
+            <div class="liquid-glass-strong rounded-[2.5rem] p-8 md:p-12 text-center liquid-layer-3">
+                
+                <!-- CTA Headline -->
+                <div class="mb-8 md:mb-12">
+                    <h2 class="text-4xl md:text-5xl lg:text-6xl font-black mb-6 liquid-text leading-tight">
+                        Ready to Level Up?
+                    </h2>
+                    <p class="text-lg md:text-xl lg:text-2xl text-white/85 font-medium leading-relaxed max-w-3xl mx-auto">
+                        Download NoCapPapers now and revolutionize the way you study. Join the future of education.
+                    </p>
+                </div>
+                
+                <!-- Dynamic CTA Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 md:gap-6 justify-center mb-8 md:mb-12">
+                    <button class="liquid-button px-8 md:px-12 py-4 md:py-6 rounded-2xl text-white font-bold text-lg md:text-xl flex items-center justify-center gap-4 liquid-layer-4 group" style="--ambient-color: #000000;">
+                        <div class="w-8 h-8 md:w-10 md:h-10 liquid-glass rounded-xl flex items-center justify-center group-hover:rotate-12 transition-transform duration-500">
+                            <i data-lucide="smartphone" class="w-5 h-5 md:w-6 md:h-6"></i>
+                        </div>
+                        <span>Download on App Store</span>
+                    </button>
+                    
+                    <button class="liquid-button px-8 md:px-12 py-4 md:py-6 rounded-2xl text-white font-bold text-lg md:text-xl flex items-center justify-center gap-4 liquid-layer-4 group" style="--ambient-color: #9f54ff;">
+                        <div class="w-8 h-8 md:w-10 md:h-10 liquid-glass rounded-xl flex items-center justify-center group-hover:rotate-12 transition-transform duration-500">
+                            <i data-lucide="play" class="w-5 h-5 md:w-6 md:h-6"></i>
+                        </div>
+                        <span>Get it on Google Play</span>
+                    </button>
+                </div>
+                
+                <!-- Social Proof Grid -->
+                <div class="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+                    
+                    <!-- User Count -->
+                    <div class="liquid-glass rounded-3xl p-8 text-center">
+                        <div class="w-16 h-16 liquid-glass rounded-2xl flex items-center justify-center mx-auto mb-6">
+                            <div class="w-12 h-12 bg-gradient-to-br from-liquid-secondary to-liquid-cool rounded-xl flex items-center justify-center">
+                                <i data-lucide="users" class="w-7 h-7 text-white"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-3xl font-black text-white mb-2">50,000+</h3>
+                        <p class="text-white/70 font-semibold text-lg">Happy Students</p>
+                    </div>
+                    
+                    <!-- Rating -->
+                    <div class="liquid-glass rounded-3xl p-8 text-center">
+                        <div class="w-16 h-16 liquid-glass rounded-2xl flex items-center justify-center mx-auto mb-6">
+                            <div class="w-12 h-12 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-xl flex items-center justify-center">
+                                <i data-lucide="star" class="w-7 h-7 text-white"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-3xl font-black text-white mb-2">4.9/5</h3>
+                        <p class="text-white/70 font-semibold text-lg">App Store Rating</p>
+                    </div>
+                    
+                    <!-- Security -->
+                    <div class="liquid-glass rounded-3xl p-8 text-center">
+                        <div class="w-16 h-16 liquid-glass rounded-2xl flex items-center justify-center mx-auto mb-6">
+                            <div class="w-12 h-12 bg-gradient-to-br from-green-400 to-emerald-500 rounded-xl flex items-center justify-center">
+                                <i data-lucide="shield-check" class="w-7 h-7 text-white"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-3xl font-black text-white mb-2">100%</h3>
+                        <p class="text-white/70 font-semibold text-lg">Secure & Private</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer - Layer 1 -->
+    <footer class="py-8 md:py-12 relative liquid-layer-1 px-6">
+        <div class="max-w-6xl mx-auto">
+            
+            <!-- Footer Container -->
+            <div class="liquid-glass-strong rounded-[2rem] p-6 md:p-8">
+                <div class="flex flex-col lg:flex-row justify-between items-center gap-8">
+                    
+                    <!-- Brand Section -->
+                    <div class="flex items-center gap-6">
+                        <div class="w-20 h-20 liquid-glass rounded-3xl flex items-center justify-center">
+                            <div class="w-14 h-14 bg-gradient-to-br from-liquid-primary via-liquid-accent to-liquid-secondary rounded-2xl flex items-center justify-center">
+                                <i data-lucide="graduation-cap" class="w-8 h-8 text-white"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-4xl font-black liquid-text mb-2">NoCapPapers</h3>
+                            <p class="text-white/60 font-medium text-lg">Your Study Revolution</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Copyright & Mission -->
+                    <div class="text-center lg:text-left">
+                        <p class="text-xl text-white/80 font-medium mb-2">
+                            &copy; 2025 NoCapPapers. All rights reserved.
+                        </p>
+                        <p class="text-lg text-white/60 font-medium">
+                            Built with ❤️ for students, by students.
+                        </p>
+                    </div>
+                    
+                    <!-- Social Links -->
+                    <div class="flex items-center gap-6">
+                        <a href="#" class="w-16 h-16 liquid-glass rounded-2xl flex items-center justify-center text-white/70 hover:text-white hover:scale-110 transition-all duration-300 group">
+                            <i data-lucide="twitter" class="w-7 h-7 group-hover:rotate-12 transition-transform duration-300"></i>
+                        </a>
+                        <a href="#" class="w-16 h-16 liquid-glass rounded-2xl flex items-center justify-center text-white/70 hover:text-white hover:scale-110 transition-all duration-300 group">
+                            <i data-lucide="instagram" class="w-7 h-7 group-hover:rotate-12 transition-transform duration-300"></i>
+                        </a>
+                        <a href="#" class="w-16 h-16 liquid-glass rounded-2xl flex items-center justify-center text-white/70 hover:text-white hover:scale-110 transition-all duration-300 group">
+                            <i data-lucide="mail" class="w-7 h-7 group-hover:rotate-12 transition-transform duration-300"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Bottom Footer Section -->
+                <div class="mt-12 pt-8 border-t border-white/10">
+                    <div class="grid md:grid-cols-3 gap-8 text-center">
+                        <div>
+                            <h4 class="text-white/90 font-bold text-lg mb-2">Privacy First</h4>
+                            <p class="text-white/60 font-medium">Your data stays yours. Always.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-white/90 font-bold text-lg mb-2">Open Source</h4>
+                            <p class="text-white/60 font-medium">Built transparently, for everyone.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-white/90 font-bold text-lg mb-2">Community Driven</h4>
+                            <p class="text-white/60 font-medium">Made possible by student contributors.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+        
+        // iOS 26 Liquid Glass Interactive System
+        class LiquidGlassSystem {
+            constructor() {
+                this.scrollProgress = 0;
+                this.ambientColors = ['#9f54ff', '#4facfe', '#f093fb', '#ff6b6b', '#4ecdc4'];
+                this.currentColorIndex = 0;
+                
+                this.init();
+            }
+            
+            init() {
+                this.setupScrollListener();
+                this.setupColorCycling();
+                this.setupIntersectionObserver();
+                this.setupParallaxOrbs();
+                this.setupAdaptiveBlur();
+            }
+            
+            // Adaptive scroll behavior for liquid glass elements
+            setupScrollListener() {
+                let ticking = false;
+                
+                window.addEventListener('scroll', () => {
+                    if (!ticking) {
+                        requestAnimationFrame(() => {
+                            this.updateScrollProgress();
+                            this.updateAdaptiveLayers();
+                            ticking = false;
+                        });
+                        ticking = true;
+                    }
+                });
+            }
+            
+            updateScrollProgress() {
+                const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+                this.scrollProgress = Math.min(window.scrollY / scrollHeight, 1);
+                
+                // Update CSS custom property for scroll-based adaptations
+                document.documentElement.style.setProperty('--scroll-progress', this.scrollProgress);
+            }
+            
+            // Dynamic layer adaptation based on scroll
+            updateAdaptiveLayers() {
+                const liquidElements = document.querySelectorAll('.liquid-glass, .liquid-glass-strong, .liquid-glass-subtle');
+                
+                liquidElements.forEach((element, index) => {
+                    const rect = element.getBoundingClientRect();
+                    const isVisible = rect.top < window.innerHeight && rect.bottom > 0;
+                    
+                    if (isVisible) {
+                        // Calculate proximity to viewport center
+                        const elementCenter = rect.top + rect.height / 2;
+                        const viewportCenter = window.innerHeight / 2;
+                        const distance = Math.abs(elementCenter - viewportCenter);
+                        const proximity = Math.max(0, 1 - distance / viewportCenter);
+                        
+                        // Adaptive opacity and blur based on proximity
+                        const adaptiveOpacity = 0.08 + (proximity * 0.07);
+                        const adaptiveBlur = 12 + (proximity * 8);
+                        
+                        element.style.setProperty('--liquid-opacity', adaptiveOpacity);
+                        element.style.setProperty('--liquid-blur', `${adaptiveBlur}px`);
+                    }
+                });
+            }
+            
+            // Dynamic ambient color cycling
+            setupColorCycling() {
+                setInterval(() => {
+                    this.currentColorIndex = (this.currentColorIndex + 1) % this.ambientColors.length;
+                    const newColor = this.ambientColors[this.currentColorIndex];
+                    
+                    document.documentElement.style.setProperty('--ambient-color', newColor);
+                    
+                    // Update liquid orbs with new color
+                    document.querySelectorAll('.liquid-orb').forEach((orb, index) => {
+                        if (index % 2 === 0) {
+                            orb.style.setProperty('--ambient-color', newColor);
+                        }
+                    });
+                }, 8000);
+            }
+            
+            // Enhanced intersection observer for adaptive behavior
+            setupIntersectionObserver() {
+                const observerOptions = {
+                    threshold: [0, 0.25, 0.5, 0.75, 1],
+                    rootMargin: '0px'
+                };
+                
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        const element = entry.target;
+                        const ratio = entry.intersectionRatio;
+                        
+                        if (element.classList.contains('scroll-adaptive')) {
+                            // Smooth adaptive transformations
+                            const scale = 0.95 + (ratio * 0.05);
+                            const opacity = 0.7 + (ratio * 0.3);
+                            
+                            element.style.transform = `scale(${scale})`;
+                            element.style.opacity = opacity;
+                        }
+                    });
+                }, observerOptions);
+                
+                document.querySelectorAll('.scroll-adaptive').forEach(el => {
+                    observer.observe(el);
+                });
+            }
+            
+            // Parallax effect for floating orbs
+            setupParallaxOrbs() {
+                const orbs = document.querySelectorAll('.liquid-orb');
+                
+                window.addEventListener('scroll', () => {
+                    const scrollY = window.scrollY;
+                    
+                    orbs.forEach((orb, index) => {
+                        const speed = 0.2 + (index * 0.1);
+                        const yPos = -(scrollY * speed);
+                        orb.style.transform = `translateY(${yPos}px) rotate(${scrollY * 0.05}deg)`;
+                    });
+                });
+            }
+            
+            // Context-aware blur adaptation
+            setupAdaptiveBlur() {
+                const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+                const contrastQuery = window.matchMedia('(prefers-contrast: high)');
+                
+                const updateAccessibility = () => {
+                    if (mediaQuery.matches) {
+                        document.documentElement.style.setProperty('--adaptive-duration', '0.01s');
+                    }
+                    
+                    if (contrastQuery.matches) {
+                        document.documentElement.style.setProperty('--liquid-opacity', '0.2');
+                        document.documentElement.style.setProperty('--liquid-border', '0.4');
+                    }
+                };
+                
+                mediaQuery.addListener(updateAccessibility);
+                contrastQuery.addListener(updateAccessibility);
+                updateAccessibility();
+            }
+        }
+        
+        // Touch and hover enhancements for mobile
+        const setupTouchEnhancements = () => {
+            const liquidButtons = document.querySelectorAll('.liquid-button');
+            
+            liquidButtons.forEach(button => {
+                // Touch feedback
+                button.addEventListener('touchstart', (e) => {
+                    button.style.transform = 'scale(0.98)';
+                }, { passive: true });
+                
+                button.addEventListener('touchend', () => {
+                    setTimeout(() => {
+                        button.style.transform = '';
+                    }, 150);
+                });
+                
+                // Enhanced hover for desktop
+                button.addEventListener('mouseenter', () => {
+                    button.style.setProperty('--liquid-opacity', '0.2');
+                    button.style.setProperty('--liquid-blur', '20px');
+                });
+                
+                button.addEventListener('mouseleave', () => {
+                    button.style.setProperty('--liquid-opacity', '0.12');
+                    button.style.setProperty('--liquid-blur', '12px');
+                });
+            });
+        };
+        
+        // Performance optimization for liquid glass
+        const optimizePerformance = () => {
+            // Reduce motion on low-end devices
+            const isLowEnd = navigator.hardwareConcurrency <= 2 || 
+                            navigator.deviceMemory <= 2 ||
+                            /Android/.test(navigator.userAgent);
+            
+            if (isLowEnd) {
+                document.documentElement.style.setProperty('--liquid-blur', '6px');
+                document.documentElement.style.setProperty('--adaptive-duration', '0.2s');
+            }
+        };
+        
+        // Initialize everything when DOM is ready
+        document.addEventListener('DOMContentLoaded', () => {
+            const liquidSystem = new LiquidGlassSystem();
+            setupTouchEnhancements();
+            optimizePerformance();
+            
+            // Smooth reveal animation for initial load
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+                document.body.style.transform = 'scale(1)';
+            }, 100);
+        });
+        
+        // Initial loading state
+        document.body.style.opacity = '0';
+        document.body.style.transform = 'scale(1.02)';
+        document.body.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+    </script>
+</body>
+</html>
